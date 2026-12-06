@@ -3,14 +3,12 @@
 Repozytorium: https://github.com/Moooorphy/MIO/tree/master/lab5
 
 Claude Code Opus 5.5 with high effort.
-
 Sesja: [sesje/sesja-1.jsonl](sesje/sesja-1.jsonl)
 
 ## Podejście
 
 - **Dane:** sprawdziłem zgodność z opisem - liczności, format obrazów, sumy kontrolne, brak powtórzeń między zbiorami.
 - **Wejście modelu:** obraz 8×8 spłaszczony do 64 wartości przeskalowanych do zakresu 0–1.
-- **Porównanie metod:** 10 klasyfikatorów (project/compare_models.py). Hiperparametry dobrane walidacją krzyżową na train, metody porównane na validation, zbiór testowy nieużywany. Wyniki: project/results/wyniki_walidacja.csv.
 - **Wybrany model:** SVM z jądrem RBF (C=10, γ=0,3). Rozważana alternatywa: kNN (k=5), prostszy, bo nie wymaga uczenia. SVM ma wyższą dokładność w CV (0,968 vs 0,963) i na validation (0,980 vs 0,960). Na tych samych obrazach walidacyjnych poprawnie rozpoznał 4 obrazy, na których kNN się pomylił, i nie pomylił się na żadnym, który kNN rozpoznał. Przewaga jest mała, ale spójna.
 - **Model końcowy:** uczony na train + validation (800 obrazów). Hiperparametry były już ustalone, więc validation nie była potrzebna do dalszego wyboru, a zbiór uczący zwiększył się o 200 obrazów.
 
