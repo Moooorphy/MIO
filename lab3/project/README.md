@@ -1,21 +1,27 @@
-# Dane do Laboratorium 2
+# Prototyp rozpoznawania spamu (Laboratorium 3)
 
-Paczka służy do rozpoznania problemu klasyfikacji spamu i przygotowania planu rozwiązania. Zawiera dane oraz opis ich pochodzenia. Nie zawiera kodu, gotowych cech, modelu ani testów.
+Lokalny prototyp, który na podstawie tekstu wiadomości (temat i treść) zwraca `spam` albo `ham`. Reprezentacja to zliczenia słów ze słownikiem dopasowanym na `train.csv`, a model to wielomianowy naiwny Bayes z ustawieniami domyślnymi. Plan rozwiązania jest w `plan.md`, a podział pracy i decyzje podjęte przed implementacją – w `plan_implementacji.md`.
 
-## Zawartość
+## Dane
 
-- `data/train.csv` — wiadomości przeznaczone do uczenia.
-- `data/validation.csv` — osobne wiadomości przeznaczone do oceny.
+- `data/train.csv` — 180 wiadomości do uczenia (120 ham, 60 spam).
+- `data/validation.csv` — 60 osobnych wiadomości do jednorazowej oceny (40 ham, 20 spam).
 - `data/README.md` — opis kolumn, przygotowania danych i ograniczeń zbioru.
-- `data/manifest.json` — informacje o pochodzeniu wiadomości i sumy kontrolne plików.
+- `data/manifest.json` — pochodzenie wiadomości i sumy kontrolne plików.
 
-## Początek pracy
+Pliki w `data/` i podział danych pozostają bez zmian. To mały, historyczny podzbiór korpusu Apache SpamAssassin (2002), więc wynik nie przenosi się na współczesną pocztę.
 
-Otwórz folder `project/` w aplikacji agenta. Zapoznaj się z [opisem danych](data/README.md) i zleć agentowi odczyt plików CSV. Ustal, co zawierają i jakie obserwacje mają znaczenie dla planu.
+## Wynik
 
-Do odczytu danych nie trzeba instalować bibliotek ML. Wybór sposobu reprezentacji tekstu, modelu i miar oceny należy do zadania. Nie trzeba teraz implementować całego rozwiązania ani trenować końcowego modelu.
+Ocena na walidacji (`results/evaluation.md`):
 
-Zachowaj dostarczone pliki i podział danych. Jeśli wykonujesz małą próbę pomocną w podjęciu decyzji, zapisuj jej pliki osobno.
+| Wariant | Recall spamu | Fałszywe alarmy |
+|---|---|---|
+| cała walidacja (60 wiad.) | 19/20 (95,0%) | 1/40 (2,5%) |
+| bez 6 niemal kopii spamu z train (54 wiad.) | 13/14 (92,9%) | 1/40 (2,5%) |
+| „zawsze ham” (dla porównania) | 0% | 0% |
+
+Odstępstwa od planu, ograniczenia i analiza obu pomyłek są w `results/evaluation.md` (§7–8). Walidacja została już wykorzystana, więc kolejne zmiany modelu trzeba sprawdzać na nowym zbiorze testowym.
 
 ## Uruchomienie
 
@@ -31,10 +37,16 @@ python -m venv .venv
 .\.venv\Scripts\python.exe src\evaluate.py     # kroki 7–8 -> results/evaluation.md, results/errors.csv
 ```
 
-Kolejność ma znaczenie: każdy skrypt korzysta z wyniku poprzedniego. `data/` i `plan.md` nie są modyfikowane.
+Kolejność ma znaczenie: każdy skrypt korzysta z wyniku poprzedniego. Foldery `models/` i `results/` są tworzone, jeśli ich brakuje. `data/` i `plan.md` nie są modyfikowane.
 
 | Plik | Zawartość |
 |---|---|
+| `results/data_check.md` | kontrola danych z manifestem i reguł przetwarzania na train |
+| `results/train_report.md` | słownik, najsilniejsze słowa obu klas, eksperyment z proporcją klas (na train) |
+| `results/predictions.csv` | przewidywania dla walidacji (`message_id`, `prediction`) |
+| `results/evaluation.md` | macierze pomyłek, miary, analiza pomyłek, odstępstwa i ograniczenia |
+| `results/errors.csv` | lista błędnie ocenionych wiadomości |
+| `models/model.joblib` | zapisany pipeline: przetwarzanie + zliczenia słów + naiwny Bayes |
 | `src/preprocess.py` | przetwarzanie tekstu i tokenizacja (wspólne dla uczenia i klasyfikacji) |
 | `src/pl_format.py` | polski zapis liczb w raportach |
 | `near_duplicates.csv` | 6 spamów walidacyjnych prawie identycznych z treningowymi |

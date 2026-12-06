@@ -209,6 +209,7 @@ def main() -> int:
           "w jednej wiadomości (np. temat jednego wątku) dostaje dużą wagę.",
           "- **Sprawdzenie proporcji klas jest słabe:** na danych uczących wszystkie decyzje są daleko od granicy (§6).",
           ""]
+    REPORT.parent.mkdir(parents=True, exist_ok=True)
     REPORT.write_text("\n".join(L), encoding="utf-8")
     print(f"Zapisano {MODEL.relative_to(ROOT)} i {REPORT.relative_to(ROOT)}; "
           f"słownik {len(vocab)}, train: spam {ss}/{n_spam}, ham jako spam {hs}/{n_ham}, odczyt zgodny: {same}")

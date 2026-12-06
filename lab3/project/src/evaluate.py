@@ -169,6 +169,7 @@ def main() -> int:
     near_hit = sum(r["prediction"] == "spam" for r in near_rows)
 
     errors = [r for r in rows if r["label"] != r["prediction"]]
+    ERRORS.parent.mkdir(parents=True, exist_ok=True)
     with open(ERRORS, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(["message_id", "label", "prediction", "subject", "near_duplicate"])

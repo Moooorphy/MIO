@@ -252,6 +252,7 @@ def main() -> int:
 
     L += ["## Podsumowanie", "",
           "Wszystkie sprawdzenia: " + ("**OK**" if problems == 0 else f"**{problems} problem(y) do konsultacji**"), ""]
+    OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("\n".join(L), encoding="utf-8")
     print(f"Zapisano {OUT.relative_to(ROOT)}; problemy: {problems}")
     return 0 if problems == 0 else 1
