@@ -1,0 +1,11 @@
+metoda,hiperparametry,acc_CV_train,acc_CV_odch,acc_walidacja,walidacja_95%_CI,f1_makro_walidacja,bledy_walidacja,czas_uczenia_s,czas_predykcji_ms
+SVM z jądrem RBF,"C=10, gamma=0.3",0.9683,0.0128,0.9800,0.960-0.995,0.9803,4,0.0089,4.0094
+PCA + SVM RBF,"n_components=20, C=10, gamma=0.03",0.9583,0.0099,0.9750,0.950-0.995,0.9752,5,0.0107,3.7489
+SVM liniowy,C=0.1,0.9600,0.0104,0.9650,0.940-0.990,0.9652,7,0.0056,1.1079
+Sieć neuronowa MLP,"hidden=(128,), alpha=1.0",0.9525,0.0167,0.9650,0.940-0.990,0.9652,7,0.8499,0.4972
+k najbliższych sąsiadów,"n_neighbors=5, weights=distance",0.9625,0.0130,0.9600,0.930-0.985,0.9606,8,0.0005,5.7991
+Regresja logistyczna,C=10,0.9375,0.0224,0.9500,0.920-0.980,0.9498,10,0.0115,0.3337
+Las losowy,"n_estimators=300, max_features=sqrt",0.9442,0.0190,0.9350,0.900-0.970,0.9349,13,0.3173,13.0547
+Gaussian Naive Bayes,var_smoothing=0.1,0.9150,0.0229,0.8950,0.850-0.935,0.8931,21,0.0010,0.3905
+Najbliższy centroid,-,0.9058,0.0201,0.8900,0.845-0.930,0.8878,22,0.0020,34.1467
+Dummy (najczęstsza klasa),-,0.1000,0.0000,0.1000,0.060-0.140,0.0182,180,0.0006,0.0792

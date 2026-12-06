@@ -1,0 +1,24 @@
+{
+  "model": "sklearn.svm.SVC",
+  "params": {
+    "kernel": "rbf",
+    "C": 10,
+    "gamma": 0.3
+  },
+  "trained_on": [
+    "train",
+    "validation"
+  ],
+  "n_samples": 800,
+  "data_sha256": {
+    "train": "46e3031417ecaaebd6dd2ab80831bba33de48d2e89a41abfe7c7b5acddf120db",
+    "validation": "9f5930fab17f78d0ca5c733dbb7cbd21807a267c796662570c58b3fb7da4544a"
+  },
+  "preprocessing": "PNG 8x8 L -> 64 wartości / 255 (digits.load_image)",
+  "ood_threshold": 2.9659495912920297,
+  "ood_rule": "1.25 x największa odległość euklidesowa obrazu uczącego do jego najbliższego sąsiada",
+  "n_support_vectors": 510,
+  "train_accuracy": 1.0,
+  "sklearn_version": "1.9.1",
+  "created_utc": "2026-12-06T20:46:40+00:00"
+}

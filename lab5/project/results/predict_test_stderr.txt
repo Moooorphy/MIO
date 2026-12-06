@@ -1,0 +1,1 @@
+model: SVM RBF uczony na train + validation, próg nietypowości 2.97
