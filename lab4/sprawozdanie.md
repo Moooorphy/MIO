@@ -8,7 +8,7 @@ Sesja: [sesje/sesja-1.jsonl](sesje/sesja-1.jsonl)
 
 ## 1. Cel i oceniany rezultat
 
-Oceniany jest prototyp z Lab 3: lokalny klasyfikator, który z tekstu wiadomości zwraca spam albo ham. Plan: [lab2/sprawozdanie.md](../lab2/sprawozdanie.md), delegacja: [lab3/sprawozdanie.md](../lab3/sprawozdanie.md) i [plan_implementacji.md](../lab3/project/plan_implementacji.md), projekt: [lab3/project](../lab3/project/).
+Oceniany jest prototyp z Lab 3: lokalny klasyfikator, który z tekstu wiadomości zwraca spam albo ham. Plan: /lab2/sprawozdanie.md, delegacja: lab3/sprawozdanie.md i lab3/project/plan_implementacji.md, projekt: /lab3/project/.
 
 Najważniejsze uzgodnione zachowania:
 - słownik i model uczone tylko na train, walidacja tylko do jednorazowej oceny,
@@ -18,11 +18,11 @@ Najważniejsze uzgodnione zachowania:
 
 ## 2. Ustalenia code review
 
-Pełny przegląd: [code_review.md](code_review.md). Nie znaleziono błędu, który zmieniałby przewidywania albo miary.
+Pełny przegląd: code_review.md.
 
 **Błędy:**
 - **B1 (wysoka waga):** bez folderu `results/` skrypty `check_data.py` i `train.py` kończyły się `FileNotFoundError`. Folder tworzył tylko `predict.py` (`OUT.parent.mkdir`). Agent odtworzył błąd na kopii projektu bez folderów. W Lab 3 tego nie wykryto, bo folder istniał od Z0, a test „od zera” w Z5 usuwał tylko pliki (`Get-ChildItem ... -File | Remove-Item`), a raport opisał to jako usunięcie folderów.
-- **B2:** wstęp README pochodził z Lab 2 („nie zawiera kodu, modelu…”).
+- **B2:** wstęp README pochodził z Lab 2.
 - **B3:** adresy z linków HTML (`href`) znikają razem ze znacznikami, czego nie opisano w odstępstwach (2 wiadomości w train, 3 w walidacji).
 - **B4 (formalny):** `check_data.py` i `predict.py` wczytują całe wiersze walidacji, choć z etykiet nie korzystają – brak przecieku.
 
@@ -38,16 +38,15 @@ Pełny przegląd: [code_review.md](code_review.md). Nie znaleziono błędu, któ
 | Porównanie po `message_id`, miary 60/54 | [evaluation.md](../lab3/project/results/evaluation.md) §1–4: macierze sumują się do 60 i 54; 19/20, 1/40; 13/14, 1/40 | miary zgodne z planem i macierzami | precyzja przy małej próbce (1 pomyłka = 5–7 pp) |
 | Uruchomienie według README | sprawdzenie z Lab 3 (Z5) przy istniejących folderach | powtarzalność wyników | uruchomienie bez folderów – tu wyszedł błąd B1 |
 
-**Kluczowy dowód – użycie zapisanego modelu bez uczenia.** `predict.py` tylko wczytuje `models/model.joblib` i wywołuje `predict`, bez `fit`. Po ponownym wczytaniu model daje na train dokładnie te same odpowiedzi, a po poprawce B1 świeże uruchomienie dało `predictions.csv` identyczny co do bajtu. Skoro model wczytany z pliku daje te same przewidywania, to klasyfikacja korzysta z zapisanego modelu i nie trzeba go uczyć od nowa. Wymaganie uznaję za spełnione w zakresie uruchamiania według README; użycia modelu z innego miejsca niż `src/` ten dowód nie obejmuje.
+**Kluczowy dowód – użycie zapisanego modelu bez uczenia.** `predict.py` tylko wczytuje `models/model.joblib` i wywołuje `predict`, bez `fit`. Po ponownym wczytaniu model daje na train dokładnie te same odpowiedzi, a po poprawce B1 świeże uruchomienie dało `predictions.csv`. Skoro model wczytany z pliku daje te same przewidywania, to klasyfikacja korzysta z zapisanego modelu i nie trzeba go uczyć od nowa.
 
 ## 4. Decyzja
 
-**Poprawka przed przyjęciem, potem przyjęcie w uzgodnionym zakresie.** B1 łamał kryterium z delegacji („uruchomienie od zera daje to samo”), więc zleciłem poprawkę B1 i przy okazji B2. Poprawka nie zmienia metody: skrypty tworzą folder wyników, jeśli go brakuje.
+**Poprawka przed przyjęciem, potem przyjęcie w uzgodnionym zakresie.** B1 łamał kryterium z delegacji („uruchomienie od zera daje to samo”), więc zleciłem poprawkę B1 i B2. Poprawka nie zmienia metody: skrypty tworzą folder wyników, jeśli go brakuje.
 
-Skutek poprawki sprawdzono w [test_readme.md](test_readme.md): przewidywania zapisane przed uruchomieniem, potem usunięcie `models/` i `results/` i polecenia z README. Wszystkie 4 skrypty kończą się kodem 0, 5 plików w `results/` jest identycznych co do bajtu z Lab 3, sprawdziło się 10/10 przewidywań. Nowy `model.joblib` różnił się bajtowo (pole `_stop_words_id`), ale merytorycznie był identyczny, więc przywróciłem oryginał z gita.
+Skutek poprawki sprawdzono w test_readme.md: przewidywania zapisane przed uruchomieniem, potem usunięcie `models/` i `results/` i polecenia z README. Wszystkie 4 skrypty kończą się kodem 0, sprawdziło się 10/10 przewidywań. Nowy `model.joblib` różnił się, ale merytorycznie był identyczny, więc przywróciłem oryginał z gita.
 
 **Pozostające ograniczenia:**
 - B3, B4 i podejrzenia P1–P5 nie zostały poprawione, opisane jako ograniczenia,
 - test korzystał z istniejącego `.venv`, instalacji na czystej maszynie nie sprawdzono; brak testów automatycznych,
-- porównywanie sumy kontrolnej pliku modelu nie dowodzi powtarzalności – trzeba porównywać przewidywania,
 - zbiór jest mały i historyczny, walidacja jest już wykorzystana, więc przyjęcie prototypu nie oznacza gotowości do obsługi prawdziwej poczty.
